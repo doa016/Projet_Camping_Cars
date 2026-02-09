@@ -144,8 +144,14 @@ const Home = () => {
       {/* Vehicles Section */}
       <section className="container mx-auto px-6 mb-20">
         <h2 className="text-4xl font-bold text-[#1A2B4A] mb-12 text-center">Camping-cars en location</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {campingCars.slice(0, 3).map((vehicle) => (
+        {loading ? (
+          <div className="text-center py-12">
+            <p className="text-xl text-gray-600">Chargement des véhicules...</p>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {vehicles.slice(0, 3).map((vehicle) => (
             <Card key={vehicle.id} className="overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
               <div className="h-56 overflow-hidden">
                 <img 
