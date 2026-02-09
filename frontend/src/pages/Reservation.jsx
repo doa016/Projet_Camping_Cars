@@ -82,26 +82,41 @@ const Reservation = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Mock payment processing
-    toast({
-      title: 'Réservation confirmée !',
-      description: 'Vous recevrez un email de confirmation sous peu.',
-    });
-    
-    setTimeout(() => {
-      navigate('/confirmation', { 
-        state: { 
-          vehicle, 
-          dateDepart, 
-          dateRetour, 
-          totalPrice,
-          bookingId: 'VOY' + Math.random().toString(36).substr(2, 9).toUpperCase()
-        } 
+    try {
+      // Create booking
+      const bookingData = {
+        vehicle_id: vehicle.id,
+        customer: formData,
+        date_depart: dateDepart.toISOString(),
+        date_retour: dateRetour.toISOString(),
+        payment_method: paymentMethod
+      };
+
+      const booking = await createBooking(bookingData);
+      
+      toast({
+        title: 'Réservation créée !',
+        description: 'Redirection vers le paiement...',
       });
-    }, 1500);
+
+      // Create Stripe checkout session
+      const originUrl = window.location.origin;
+      const { url } = await createCheckoutSession(booking.booking_id, originUrl);
+      
+      // Redirect to Stripe
+      window.location.href = url;
+      
+    } catch (error) {
+      console.error('Error creating booking:', error);
+      toast({
+        title: 'Erreur',
+        description: 'Impossible de créer la réservation. Veuillez réessayer.',
+        variant: 'destructive'
+      });
+    }
   };
 
   return (
