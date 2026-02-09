@@ -218,7 +218,7 @@ const Vehicules = () => {
             <p className="text-xl text-gray-600">Aucun véhicule ne correspond à vos critères de recherche.</p>
             <Button 
               onClick={() => {
-                setPassengers('');
+                setPassengers('all');
                 setPriceFilter('all');
               }}
               variant="outline"
