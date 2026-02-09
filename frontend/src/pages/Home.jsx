@@ -16,6 +16,22 @@ const Home = () => {
   const [dateDepart, setDateDepart] = useState(null);
   const [dateRetour, setDateRetour] = useState(null);
   const [passengers, setPassengers] = useState('');
+  const [vehicles, setVehicles] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchVehicles = async () => {
+      try {
+        const data = await getVehicles();
+        setVehicles(data);
+      } catch (error) {
+        console.error('Error fetching vehicles:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchVehicles();
+  }, []);
 
   const handleSearch = () => {
     if (dateDepart && dateRetour && passengers) {
