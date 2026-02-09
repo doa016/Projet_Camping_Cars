@@ -10,7 +10,33 @@ import { getVehicle } from '../services/api';
 const VehiculeDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const vehicle = campingCars.find(v => v.id === id);
+  const [vehicle, setVehicle] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchVehicle = async () => {
+      try {
+        const data = await getVehicle(id);
+        setVehicle(data);
+      } catch (error) {
+        console.error('Error fetching vehicle:', error);
+        setVehicle(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchVehicle();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold text-[#1A2B4A] mb-4">Chargement...</h1>
+        </div>
+      </div>
+    );
+  }
 
   if (!vehicle) {
     return (
