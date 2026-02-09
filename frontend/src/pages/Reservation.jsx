@@ -323,122 +323,25 @@ const Reservation = () => {
               {/* Step 3: Payment */}
               {step === 3 && (
                 <Card className="p-8">
-                  <h2 className="text-2xl font-bold text-[#1A2B4A] mb-6">Paiement</h2>
+                  <h2 className="text-2xl font-bold text-[#1A2B4A] mb-6">Paiement sécurisé</h2>
                   
-                  <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="mb-6">
-                    <div className="flex items-center space-x-2 p-4 border rounded-lg hover:border-[#FF6B00] cursor-pointer">
-                      <RadioGroupItem value="card" id="card" />
-                      <CreditCard className="w-5 h-5 text-[#FF6B00]" />
-                      <Label htmlFor="card" className="flex-1 cursor-pointer">Carte bancaire</Label>
-                    </div>
-                    <div className="flex items-center space-x-2 p-4 border rounded-lg hover:border-[#FF6B00] cursor-pointer">
-                      <RadioGroupItem value="iban" id="iban" />
-                      <Building2 className="w-5 h-5 text-[#FF6B00]" />
-                      <Label htmlFor="iban" className="flex-1 cursor-pointer">Virement IBAN / SEPA</Label>
-                    </div>
-                  </RadioGroup>
-
-                  {paymentMethod === 'card' && (
-                    <div className="space-y-6 mb-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="cardNumber">Numéro de carte *</Label>
-                        <Input
-                          id="cardNumber"
-                          name="cardNumber"
-                          value={formData.cardNumber}
-                          onChange={handleChange}
-                          placeholder="1234 5678 9012 3456"
-                          maxLength="19"
-                          required
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="cardName">Nom sur la carte *</Label>
-                        <Input
-                          id="cardName"
-                          name="cardName"
-                          value={formData.cardName}
-                          onChange={handleChange}
-                          required
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="cardExpiry">Expiration *</Label>
-                          <Input
-                            id="cardExpiry"
-                            name="cardExpiry"
-                            value={formData.cardExpiry}
-                            onChange={handleChange}
-                            placeholder="MM/AA"
-                            maxLength="5"
-                            required
-                          />
-                        </div>
-
-                        <div className="space-y-2">
-                          <Label htmlFor="cardCvv">CVV *</Label>
-                          <Input
-                            id="cardCvv"
-                            name="cardCvv"
-                            type="password"
-                            value={formData.cardCvv}
-                            onChange={handleChange}
-                            placeholder="123"
-                            maxLength="3"
-                            required
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {paymentMethod === 'iban' && (
-                    <div className="space-y-6 mb-6">
-                      <div className="space-y-2">
-                        <Label htmlFor="accountHolder">Titulaire du compte *</Label>
-                        <Input
-                          id="accountHolder"
-                          name="accountHolder"
-                          value={formData.accountHolder}
-                          onChange={handleChange}
-                          required
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="iban">IBAN *</Label>
-                        <Input
-                          id="iban"
-                          name="iban"
-                          value={formData.iban}
-                          onChange={handleChange}
-                          placeholder="FR76 1234 5678 9012 3456 7890 123"
-                          required
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="bic">BIC / SWIFT *</Label>
-                        <Input
-                          id="bic"
-                          name="bic"
-                          value={formData.bic}
-                          onChange={handleChange}
-                          placeholder="BNPAFRPPXXX"
-                          required
-                        />
-                      </div>
-
-                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                        <p className="text-sm text-blue-900">
-                          En fournissant vos coordonnées bancaires, vous autorisez Voyager à débiter votre compte pour le montant de la réservation. Le prélèvement sera effectué sous 2-3 jours ouvrables.
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+                    <div className="flex items-start space-x-3">
+                      <CreditCard className="w-6 h-6 text-blue-600 mt-1" />
+                      <div>
+                        <h3 className="font-bold text-blue-900 mb-2">Paiement sécurisé via Stripe</h3>
+                        <p className="text-sm text-blue-800 mb-3">
+                          Vos informations de paiement seront traitées de manière sécurisée par Stripe. 
+                          Nous acceptons les cartes bancaires et les virements SEPA/IBAN.
                         </p>
+                        <ul className="text-sm text-blue-800 space-y-1">
+                          <li>✓ Paiement 100% sécurisé SSL</li>
+                          <li>✓ Cartes acceptées : Visa, Mastercard, American Express</li>
+                          <li>✓ Virement SEPA pour les comptes européens</li>
+                        </ul>
                       </div>
                     </div>
-                  )}
+                  </div>
 
                   <div className="bg-[#F5F5F5] rounded-lg p-4 mb-6">
                     <p className="text-sm text-gray-600 mb-2">
@@ -462,7 +365,7 @@ const Reservation = () => {
                       type="submit"
                       className="flex-1 bg-[#FF6B00] hover:bg-[#E55A00] text-white py-6 text-lg"
                     >
-                      Confirmer et payer
+                      Procéder au paiement
                     </Button>
                   </div>
                 </Card>
