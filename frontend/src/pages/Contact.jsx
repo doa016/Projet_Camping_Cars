@@ -17,14 +17,26 @@ const Contact = () => {
     message: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mock submission
-    toast({
-      title: 'Message envoyé !',
-      description: 'Nous vous répondrons dans les plus brefs délais.',
-    });
-    setFormData({ name: '', email: '', phone: '', message: '' });
+    
+    try {
+      await sendContactMessage(formData);
+      
+      toast({
+        title: 'Message envoyé !',
+        description: 'Nous vous répondrons dans les plus brefs délais.',
+      });
+      
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast({
+        title: 'Erreur',
+        description: 'Impossible d\'envoyer le message. Veuillez réessayer.',
+        variant: 'destructive'
+      });
+    }
   };
 
   const handleChange = (e) => {
