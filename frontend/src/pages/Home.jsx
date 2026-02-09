@@ -189,6 +189,8 @@ const Home = () => {
             Voir tous les véhicules
           </Button>
         </div>
+          </>
+        )}
       </section>
 
       {/* Testimonials Section */}
