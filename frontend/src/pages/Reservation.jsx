@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
@@ -12,7 +12,7 @@ import { Calendar, CreditCard, Building2, Check } from 'lucide-react';
 import { format, differenceInDays } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { useToast } from '../hooks/use-toast';
-import { campingCars } from '../data/mock';
+import { getVehicle, createBooking, createCheckoutSession } from '../services/api';
 
 const Reservation = () => {
   const { id } = useParams();
