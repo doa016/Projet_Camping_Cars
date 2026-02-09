@@ -14,11 +14,28 @@ import { getVehicles } from '../services/api';
 const Vehicules = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [filteredVehicles, setFilteredVehicles] = useState(campingCars);
+  const [vehicles, setVehicles] = useState([]);
+  const [filteredVehicles, setFilteredVehicles] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [dateDepart, setDateDepart] = useState(null);
   const [dateRetour, setDateRetour] = useState(null);
   const [passengers, setPassengers] = useState('');
   const [priceFilter, setPriceFilter] = useState('all');
+
+  useEffect(() => {
+    const fetchVehicles = async () => {
+      try {
+        const data = await getVehicles();
+        setVehicles(data);
+        setFilteredVehicles(data);
+      } catch (error) {
+        console.error('Error fetching vehicles:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchVehicles();
+  }, []);
 
   useEffect(() => {
     const dateD = searchParams.get('dateDepart');
