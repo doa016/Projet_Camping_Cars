@@ -8,7 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Calendar as CalendarComponent } from '../components/ui/calendar';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { campingCars, testimonials } from '../data/mock';
+import { getVehicles } from '../services/api';
+import { testimonials } from '../data/mock';
 
 const Home = () => {
   const navigate = useNavigate();
