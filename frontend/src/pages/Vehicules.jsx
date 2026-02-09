@@ -127,13 +127,13 @@ const Vehicules = () => {
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[#1A2B4A]">Passagers</label>
-                <Select value={passengers} onValueChange={setPassengers}>
+                <Select value={passengers || undefined} onValueChange={setPassengers}>
                   <SelectTrigger className="w-full">
                     <Users className="mr-2 h-4 w-4" />
                     <SelectValue placeholder="Tous" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Tous</SelectItem>
+                    <SelectItem value="all">Tous</SelectItem>
                     <SelectItem value="2">2 personnes</SelectItem>
                     <SelectItem value="3">3 personnes</SelectItem>
                     <SelectItem value="4">4 personnes</SelectItem>
