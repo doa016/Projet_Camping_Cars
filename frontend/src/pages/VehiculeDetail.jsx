@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Separator } from '../components/ui/separator';
 import { ArrowLeft, Users, Gauge, Droplet, Fuel, Ruler, Weight, CheckCircle2 } from 'lucide-react';
-import { campingCars } from '../data/mock';
+import { getVehicle } from '../services/api';
 
 const VehiculeDetail = () => {
   const { id } = useParams();
