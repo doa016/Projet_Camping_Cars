@@ -50,7 +50,7 @@ const Vehicules = () => {
   useEffect(() => {
     let filtered = [...vehicles];
 
-    if (passengers) {
+    if (passengers && passengers !== 'all') {
       filtered = filtered.filter(vehicle => {
         const maxCouchages = parseInt(vehicle.couchages.split('-')[1] || vehicle.couchages.split(' ')[0]);
         return maxCouchages >= parseInt(passengers);
