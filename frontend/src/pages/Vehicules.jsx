@@ -48,7 +48,7 @@ const Vehicules = () => {
   }, [searchParams]);
 
   useEffect(() => {
-    let filtered = [...campingCars];
+    let filtered = [...vehicles];
 
     if (passengers) {
       filtered = filtered.filter(vehicle => {
@@ -67,7 +67,7 @@ const Vehicules = () => {
     }
 
     setFilteredVehicles(filtered);
-  }, [passengers, priceFilter]);
+  }, [passengers, priceFilter, vehicles]);
 
   return (
     <div className="min-h-screen py-20">
