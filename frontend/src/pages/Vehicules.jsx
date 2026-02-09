@@ -9,7 +9,7 @@ import { Calendar as CalendarComponent } from '../components/ui/calendar';
 import { Calendar, Users, Filter } from 'lucide-react';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
-import { campingCars } from '../data/mock';
+import { getVehicles } from '../services/api';
 
 const Vehicules = () => {
   const navigate = useNavigate();
